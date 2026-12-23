@@ -106,7 +106,7 @@ The required geodatabase is available from the repository's **Releases** page be
 - [Scientific Report](https://darioriossd-dot.github.io/del-puerto-creek-storm-pulse/)
 - [GitHub Research Repository](https://github.com/darioriossd-dot/del-puerto-creek-storm-pulse)
 - [Final Storm Pulse Animation](https://darioriossd-dot.github.io/del-puerto-creek-storm-pulse/del_puerto_creek_three_panel_animation.gif)
-- [Zenodo Archive & DOI](PASTE-YOUR-PUBLISHED-ZENODO-LINK-HERE)
+- [Zenodo Archive & DOI](https://zenodo.org/records/25580132)
 
 ## Assumptions and Limitations
 
