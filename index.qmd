@@ -1,0 +1,190 @@
+---
+title: "Storm Pulse Routing in the Del Puerto Creek Watershed"
+subtitle: "A GIS and hydrological analysis of the December 11–12, 2014 storm event"
+author: "Dario Rios"
+date: "December 23, 2026"
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    self-contained: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+::: event-banner
+<strong>Del Puerto Creek Watershed</strong> \| USGS Gage 11274630 \| December 11–12, 2014 UTC
+:::
+
+# Abstract
+
+This project examines the movement of a modeled storm pulse through the Del Puerto Creek watershed using a DEM-derived synthetic stream network, observed USGS discharge, and PRISM precipitation data.
+
+The selected 48-hour storm window produced 74.2 mm of rainfall and a peak observed discharge of 15.9 m³/s. A simplified length-based routing model was used to estimate how effective precipitation propagates through the connected stream network.
+
+The final model contains 8,650 stream reaches. Travel time was calibrated using an alpha value of 0.000490296 hr/m, equivalent to an assumed routing velocity of approximately 0.57 m/s. The maximum modeled travel time to the gage was approximately 22 hours.
+
+# Storm Pulse Animation
+
+::: animation-panel
+![](del_puerto_creek_three_panel_animation.gif)
+:::
+
+::: caption
+Modeled storm-pulse propagation through the Del Puerto Creek synthetic stream network, synchronized with observed discharge and hourly precipitation.
+:::
+
+# Study Area
+
+The Del Puerto Creek watershed is located in California and drains to USGS streamgage 11274630. The watershed covers approximately 188.0 km².
+
+The stream network was derived from digital elevation model processing in ArcGIS Pro. The network was clipped to the watershed draining to the snapped gage location and exported for analysis in RStudio.
+
+# Data Sources
+
+| Dataset | Source | Application |
+|------------------------|------------------------|------------------------|
+| Stream discharge | USGS gage 11274630 | Observed hydrograph |
+| Precipitation | PRISM | Hourly precipitation and effective rainfall |
+| Digital elevation model | DEM | Flow direction, accumulation, watershed, and synthetic streams |
+| Watershed boundary | ArcGIS Pro | Del Puerto Creek drainage area |
+| Stream network | ArcGIS Pro | Reach connectivity and travel-time routing |
+| Statistical and routing analysis | RStudio | Pulse timing, travel time, and visualization |
+
+# Methods
+
+## Watershed and Stream-Network Processing
+
+ArcGIS Pro was used to process the DEM, generate flow direction and flow accumulation rasters, delineate the watershed, and create a synthetic stream network.
+
+The gage was snapped to the downstream stream outlet. The final exported stream network contained 8,650 reaches and was checked for missing node values, cycles, and terminal reaches.
+
+## Reach Characteristics
+
+Each reach included:
+
+- Reach identifier
+- Upstream node
+- Downstream node
+- Reach length
+- Strahler stream order
+- Channel slope
+
+Slope was retained as a descriptive stream-network characteristic. The routing model itself used reach length rather than slope to calculate travel time.
+
+## Storm Event
+
+The final animation uses the period from December 11, 2014, 00:00 UTC through December 12, 2014, 23:00 UTC.
+
+Hourly effective precipitation was calculated using:
+
+$$
+P_{eff}(t) = C \times P(t)
+$$
+
+where (P(t)) is hourly precipitation and (C) is the runoff coefficient.
+
+The assumed runoff coefficient was 0.03, or 3%.
+
+## Travel-Time Model
+
+Reach travel time was calculated using:
+
+$$
+T_i = \alpha L_i
+$$
+
+where:
+
+- (T_i) is reach travel time in hours,
+- (L_i) is reach length in meters,
+- (\alpha) is the travel-time coefficient.
+
+The calibrated value was:
+
+$$
+\alpha = 0.000490296\ \text{hr/m}
+$$
+
+This corresponds to an assumed effective velocity of approximately 0.57 m/s.
+
+# Results
+
+## Hydrologic Summary
+
+| Metric                         |                       Result |
+|--------------------------------|-----------------------------:|
+| Watershed area                 |                    188.0 km² |
+| USGS gage                      |                     11274630 |
+| Storm duration                 |                     48 hours |
+| Full-event rainfall            |                      74.2 mm |
+| Animation-window rainfall      |                      74.2 mm |
+| Maximum hourly rainfall        |                   8.89 mm/hr |
+| Peak discharge                 |                    15.9 m³/s |
+| Peak precipitation time        | December 12, 2014, 00:00 UTC |
+| Peak discharge time            | December 12, 2014, 22:00 UTC |
+| Precipitation-to-discharge lag |                     22 hours |
+| Observed runoff ratio          |                        1.52% |
+| Assumed runoff coefficient     |                        3.00% |
+| Number of stream reaches       |                        8,650 |
+| Longest flow path              |                     44.87 km |
+| Maximum modeled travel time    |                     22 hours |
+| Assumed effective velocity     |                     0.57 m/s |
+| Travel-time coefficient        |             0.000490296 hr/m |
+
+## Hydrograph and Hyetograph
+
+::::: columns
+::: {.column width="50%"}
+### Observed Discharge
+
+![](del_puerto_creek_storm_hydrograph_dec11_dec12.png)
+:::
+
+::: {.column width="50%"}
+### Hourly Precipitation
+
+![](del_puerto_creek_storm_hyetograph_dec11_dec12.png)
+:::
+:::::
+
+The precipitation maximum occurred earlier than the discharge maximum. This delay is consistent with a watershed response in which rainfall is followed by runoff accumulation and downstream routing.
+
+# Interpretation
+
+The animation illustrates how a rainfall signal can be delayed and propagated through a connected synthetic stream network. Reaches with longer downstream flow paths respond later than reaches closer to the watershed outlet.
+
+The animation is a simplified routing visualization. It does not represent a full hydraulic model and does not calculate discharge separately for every reach.
+
+# Assumptions and Limitations
+
+- Travel time is based on reach length and a constant effective velocity.
+- The runoff coefficient is treated as constant during the storm.
+- PRISM precipitation represents watershed rainfall at a simplified spatial scale.
+- The DEM-derived stream network is a synthetic representation of drainage.
+- The animation uses hourly time steps.
+- Channel slope is reported descriptively but is not used to vary velocity.
+- The model illustrates pulse timing rather than conserving water volume through every reach.
+
+# Conclusion
+
+The Del Puerto Creek storm-pulse model combines ArcGIS Pro terrain analysis with RStudio-based routing and visualization.
+
+The final result contains 8,650 connected stream reaches and uses a calibrated travel-time coefficient of 0.000490296 hr/m. The modeled maximum travel time to the USGS gage is approximately 22 hours, which corresponds to an effective routing velocity of approximately 0.57 m/s.
+
+The animation provides a clear visual representation of how effective precipitation may propagate through the Del Puerto Creek stream network during the December 11–12, 2014 storm event.
+
+# Reproducibility
+
+The analysis was completed using:
+
+- ArcGIS Pro for DEM processing, watershed delineation, stream-network generation, and map preparation.
+- RStudio for precipitation processing, runoff calculations, network routing, travel-time estimation, and animation creation.
+- R packages including `sf`, `dplyr`, `lubridate`, `igraph`, `ggplot2`, and `gganimate`.
+
+Prepared by Dario Rios.
