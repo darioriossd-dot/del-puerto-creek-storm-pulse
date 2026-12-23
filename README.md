@@ -103,10 +103,10 @@ The required geodatabase is available from the repository's **Releases** page be
 
 ## Project Links
 
-- [Scientific Report](YOUR-GITHUB-PAGES-LINK)
-- [GitHub Repository](YOUR-GITHUB-REPOSITORY-LINK)
-- [Final Storm-Pulse Animation](YOUR-GITHUB-PAGES-LINK/del_puerto_creek_three_panel_animation.gif)
-- [Zenodo Permanent Archive and DOI](YOUR-ZENODO-DOI-LINK)
+- [Scientific Report](https://darioriossd-dot.github.io/del-puerto-creek-storm-pulse/)
+- [GitHub Research Repository](https://github.com/darioriossd-dot/del-puerto-creek-storm-pulse)
+- [Final Storm Pulse Animation](https://darioriossd-dot.github.io/del-puerto-creek-storm-pulse/del_puerto_creek_three_panel_animation.gif)
+- [Zenodo Archive & DOI](PASTE-YOUR-PUBLISHED-ZENODO-LINK-HERE)
 
 ## Assumptions and Limitations
 
